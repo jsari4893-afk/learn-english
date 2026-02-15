@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Fun English Learning App 🎓✨</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(to right, #f9f9f9, #e0f7fa);
+      text-align: center;
+      padding: 20px;
+    }
+    h1 {
+      color: #00796b;
+    }
+    .section {
+      margin: 20px auto;
+      padding: 20px;
+      border: 2px solid #00796b;
+      border-radius: 10px;
+      background: #ffffff;
+      max-width: 700px;
+    }
+    button {
+      padding: 10px 20px;
+      margin: 10px;
+      border: none;
+      border-radius: 5px;
+      background: #00796b;
+      color: white;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #004d40;
+    }
+    input {
+      padding: 10px;
+      margin: 10px;
+      border-radius: 5px;
+      border: 1px solid #00796b;
+    }
+    .flashcard {
+      font-size: 1.5em;
+      margin: 15px;
+    }
+    .quiz-question {
+      font-weight: bold;
+      margin: 10px;
+    }
+    .emoji {
+      font-size: 2em;
+    }
+  </style>
+</head>
+<body>
+  <h1>📚 Fun English Learning App 🎉</h1>
+  <p>Belajar grammar, tenses, vocabulary, dan pronunciation dengan cara seru penuh emoji! 😍</p>
+
+  <!-- Flashcards -->
+  <div class="section" id="flashcards">
+    <h2>Flashcards ✨</h2>
+    <div class="flashcard" id="card">Click "Next" untuk mulai 🚀</div>
+    <button onclick="nextCard()">Next ➡️</button>
+    <button onclick="speakCard()">🔊 Pronounce</button>
+  </div>
+
+  <!-- Quiz -->
+  <div class="section" id="quiz">
+    <h2>Quiz 📝</h2>
+    <div class="quiz-question" id="question">Klik "Start Quiz" untuk mulai 🎯</div>
+    <div id="options"></div>
+    <button onclick="startQuiz()">Start Quiz ▶️</button>
+  </div>
+
+  <!-- Grammar Tips -->
+  <div class="section" id="grammar">
+    <h2>Grammar & Tenses 📖</h2>
+    <p><span class="emoji">⏰</span> <b>Present Simple:</b> I eat 🍎 every day.</p>
+    <p><span class="emoji">🔮</span> <b>Future Simple:</b> I will travel ✈️ tomorrow.</p>
+    <p><span class="emoji">📸</span> <b>Present Continuous:</b> She is studying 📚 now.</p>
+    <p><span class="emoji">⏳</span> <b>Past Simple:</b> They played ⚽ yesterday.</p>
+  </div>
+
+  <!-- Dictionary Search -->
+  <div class="section" id="dictionary">
+    <h2>Dictionary 📖🔊</h2>
+    <input type="text" id="wordInput" placeholder="Masukkan kata...">
+    <button onclick="searchWord()">Cari 🔍</button>
+    <p id="wordResult"></p>
+    <button onclick="speakWord()">🔊 Pronounce</button>
+  </div>
+
+  <!-- Mini Game -->
+  <div class="section" id="game">
+    <h2>Guess the Word 🎮</h2>
+    <p id="gameHint">Hint: 🐶</p>
+    <input type="text" id="gameAnswer" placeholder="Your answer...">
+    <button onclick="checkGame()">Submit ✅</button>
+    <p id="gameResult"></p>
+  </div>
+
+  <script>
+    // Flashcards
+    const flashcards = [
+      "🍎 Apple = Apel",
+      "🐶 Dog = Anjing",
+      "🏠 House = Rumah",
+      "📚 Book = Buku",
+      "✈️ Fly = Terbang"
+    ];
+    let cardIndex = 0;
+    function nextCard() {
+      document.getElementById("card").innerText = flashcards[cardIndex];
+      cardIndex = (cardIndex + 1) % flashcards.length;
+    }
+    function speakCard() {
+      const text = document.getElementById("card").innerText.split("=")[0];
+      const utterance = new SpeechSynthesisUtterance(text);
+      speechSynthesis.speak(utterance);
+    }
+
+    // Quiz
+    const quizData = [
+      {
+        question: "Choose the correct tense: 'She ___ to school every day.' 🚶‍♀️",
+        options: ["go", "goes", "going"],
+        answer: "goes"
+      },
+      {
+        question: "Translate: 'Dog' 🐶",
+        options: ["Kucing", "Anjing", "Burung"],
+        answer: "Anjing"
+      },
+      {
+        question: "Future tense: 'I ___ travel tomorrow.' ✈️",
+        options: ["will", "am", "was"],
+        answer: "will"
+      }
+    ];
+    let quizIndex = 0;
+    function startQuiz() {
+      showQuestion();
+    }
+    function showQuestion() {
+      if (quizIndex < quizData.length) {
+        const q = quizData[quizIndex];
+        document.getElementById("question").innerText = q.question;
+        const optionsDiv = document.getElementById("options");
+        optionsDiv.innerHTML = "";
+        q.options.forEach(opt => {
+          const btn = document.createElement("button");
+          btn.innerText = opt;
+          btn.onclick = () => checkAnswer(opt);
+          optionsDiv.appendChild(btn);
+        });
+      } else {
+        document.getElementById("question").innerText = "🎉 Quiz selesai! Kamu hebat! 🌟";
+        document.getElementById("options").innerHTML = "";
+      }
+    }
+    function checkAnswer(selected) {
+      const q = quizData[quizIndex];
+      if (selected === q.answer) {
+        alert("✅ Benar! Good job! 🎉");
+      } else {
+        alert("❌ Salah! Coba lagi! 💡");
+      }
+      quizIndex++;
+      showQuestion();
+    }
+
+    // Dictionary
+    function searchWord() {
+      const word = document.getElementById("wordInput").value;
+      document.getElementById("wordResult").innerText = "Meaning of '" + word + "': (contoh) 👉 Kata ini artinya '" + word + "' dalam bahasa Indonesia.";
+    }
+    function speakWord() {
+      const word = document.getElementById("wordInput").value;
+      const utterance = new SpeechSynthesisUtterance(word);
+      speechSynthesis.speak(utterance);
+    }
+
+    // Mini Game
+    const gameWord = "Dog";
+    function checkGame() {
+      const answer = document.getElementById("gameAnswer").value;
+      if (answer.toLowerCase() === gameWord.toLowerCase()) {
+        document.getElementById("gameResult").innerText = "🎉 Benar! 🐶 = Dog!";
+      } else {
+        document.getElementById("gameResult").innerText = "❌ Salah! Coba lagi!";
+      }
+    }
+  </script>
+</body>
+</html>
